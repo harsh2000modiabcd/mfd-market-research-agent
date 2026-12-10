@@ -1,0 +1,17 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# local environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+
+# generated data (lives in %LOCALAPPDATA%\mfd_agent by default)
+data/
+outputs/
+*.sqlite3
+llm_cache/

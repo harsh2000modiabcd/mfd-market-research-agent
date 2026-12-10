@@ -1,0 +1,18 @@
+{
+ "slides": [
+  {"n": 1, "role": "hook", "headline": "Markets fell. Now what?", "body": "", "visual": "Bold type on navy", "evidence_ids": [], "source_caption": ""},
+  {"n": 2, "role": "context", "headline": "What happened", "body": "Markets have been volatile recently. Short-term moves cannot be predicted.", "visual": "Simple line icon", "evidence_ids": [], "source_caption": ""},
+  {"n": 3, "role": "relevance", "headline": "Why it matters to you", "body": "Falls tempt investors to stop SIPs, right when units are cheaper.", "visual": "Thinking investor", "evidence_ids": ["edu_sip_basics_02"], "source_caption": ""},
+  {"n": 4, "role": "principle", "headline": "Same amount, more units", "body": "A fixed SIP buys more units at lower NAVs. Illustrative only.", "visual": "Unit stack", "evidence_ids": ["edu_sip_basics_02"], "source_caption": ""},
+  {"n": 5, "role": "principle", "headline": "Goals set the horizon", "body": "Money needed soon belongs in lower-volatility options.", "visual": "Timeline", "evidence_ids": [], "source_caption": ""},
+  {"n": 6, "role": "principle", "headline": "Keep an emergency fund", "body": "It helps you avoid redeeming long-term money in a fall.", "visual": "Piggy bank", "evidence_ids": [], "source_caption": ""},
+  {"n": 7, "role": "checklist", "headline": "Your 3-step check", "body": "1) Goal still the same? 2) Horizon still long? 3) Emergency fund in place?", "visual": "Checklist", "evidence_ids": [], "source_caption": ""},
+  {"n": 8, "role": "cta", "headline": "Plan, don't panic", "body": "Get the free SIP goal planner. Link in bio.", "visual": "Logo", "evidence_ids": [], "source_caption": ""}
+ ],
+ "footer": "{DISTRIBUTOR_TAG}. {WARNING}",
+ "instagram_caption": "Should a market fall change your SIP? A calm 3-step check. {DISTRIBUTOR_TAG}. {WARNING}",
+ "linkedin_post": "Volatility tests discipline more than knowledge. Here is how rupee-cost averaging works and a 3-step check before changing a SIP. {DISTRIBUTOR_TAG}. {WARNING}",
+ "alt_text": ["Slide 1", "Slide 2", "Slide 3", "Slide 4", "Slide 5", "Slide 6", "Slide 7", "Slide 8"],
+ "cta_text": "Get the free SIP goal planner",
+ "sources": [{"source_id": "edu_sip_basics_02", "title": "SIP basics (internal explainer)", "url": "knowledge/evergreen/sip_basics.md", "as_of": "evergreen"}]
+}

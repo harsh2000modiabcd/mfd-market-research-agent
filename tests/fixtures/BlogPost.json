@@ -1,0 +1,36 @@
+{
+ "slug": "should-you-pause-sip-when-markets-fall",
+ "title_tag": "Should You Pause Your SIP When Markets Fall?",
+ "meta_description": "Markets fell and your SIP feels risky? How rupee-cost averaging works and a calm three-step check before you change anything.",
+ "primary_keyword": "pause sip when market falls",
+ "secondary_keywords": [
+  "sip in volatile market",
+  "rupee cost averaging"
+ ],
+ "h1": "Should you pause SIP when market falls?",
+ "body_markdown": "## How a SIP works in a falling market\n\nWhen markets fall, many investors wonder whether they should pause their SIP. It is a fair question, and the honest answer is that no one can predict short-term market moves. What we can do is understand how a SIP works and decide based on goals rather than headlines. A SIP invests a fixed amount at a regular interval, and each instalment buys units at that day's NAV. When markets fall, many investors wonder whether they should pause their SIP. It is a fair question, and the honest answer is that no one can predict short-term market moves. What we can do is understand how a SIP works and decide based on goals rather than headlines. A SIP invests a fixed amount at a regular interval, and each instalment buys units at that day's NAV. \n\nVolatility is a normal part of equity investing. Investors who stay invested through falls keep buying units at lower NAVs, while those who stop miss that averaging. Whether to continue depends on your goal, time horizon and risk profile, which are worth reviewing with a calm mind rather than changing because of a single week of headlines. Volatility is a normal part of equity investing. Investors who stay invested through falls keep buying units at lower NAVs, while those who stop miss that averaging. Whether to continue depends on your goal, time horizon and risk profile, which are worth reviewing with a calm mind rather than changing because of a single week of headlines. \n\n## Illustrative example\n\nIllustrative only: imagine a fixed monthly amount of five thousand rupees. In a month when the NAV is lower, that amount buys more units; in a month when it is higher, it buys fewer. Over time the average cost per unit evens out. This does not guarantee a profit or protect against loss. Illustrative only: imagine a fixed monthly amount of five thousand rupees. In a month when the NAV is lower, that amount buys more units; in a month when it is higher, it buys fewer. Over time the average cost per unit evens out. This does not guarantee a profit or protect against loss. \n\n## What this means for your SIP and goals\n\nWhen markets fall, many investors wonder whether they should pause their SIP. It is a fair question, and the honest answer is that no one can predict short-term market moves. What we can do is understand how a SIP works and decide based on goals rather than headlines. A SIP invests a fixed amount at a regular interval, and each instalment buys units at that day's NAV. When markets fall, many investors wonder whether they should pause their SIP. It is a fair question, and the honest answer is that no one can predict short-term market moves. What we can do is understand how a SIP works and decide based on goals rather than headlines. A SIP invests a fixed amount at a regular interval, and each instalment buys units at that day's NAV. \n\n## A three-step check before you change anything\n\nFirst, ask whether your goal has changed. Second, check whether your time horizon is still long. Third, make sure an emergency fund covers several months of expenses so you are not forced to redeem long-term investments during a fall. First, ask whether your goal has changed. Second, check whether your time horizon is still long. Third, make sure an emergency fund covers several months of expenses so you are not forced to redeem long-term investments during a fall. ",
+ "lead_magnet_block": "Try the free SIP goal planner (name, mobile, goal). By submitting you consent to be contacted; see our privacy policy at https://example.com/privacy.",
+ "faq": [
+  {
+   "q": "Does a SIP guarantee returns?",
+   "a": "No. Mutual fund returns depend on markets."
+  },
+  {
+   "q": "Can I pause a SIP?",
+   "a": "Most schemes allow a pause; check the scheme documents."
+  },
+  {
+   "q": "What is rupee-cost averaging?",
+   "a": "Buying a fixed rupee amount regularly, so more units are bought when prices are lower."
+  }
+ ],
+ "disclaimer_block": "{WARNING} {DISTRIBUTOR_TAG}. This article is for education only and is not investment advice.",
+ "sources": [
+  {
+   "source_id": "edu_sip_basics_02",
+   "title": "SIP basics (internal explainer)",
+   "url": "knowledge/evergreen/sip_basics.md",
+   "as_of": "evergreen"
+  }
+ ]
+}

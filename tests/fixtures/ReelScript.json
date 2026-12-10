@@ -1,0 +1,77 @@
+{
+ "language": "hinglish",
+ "duration_sec": 55,
+ "hook_spoken": "Market gira hai. Kya SIP band kar dein?",
+ "hook_on_screen": "SIP band karein?",
+ "hook_archetype": "question",
+ "scenes": [
+  {
+   "t_start": 0,
+   "t_end": 3,
+   "section": "hook",
+   "spoken": "Market gira hai. Kya SIP band kar dein?",
+   "on_screen": "SIP band karein?",
+   "visual": "Founder to camera",
+   "evidence_ids": []
+  },
+  {
+   "t_start": 3,
+   "t_end": 15,
+   "section": "context",
+   "spoken": "Aise girte market mein ghabrahat normal hai. Short-term mein market kahan jayega, ye koi predict nahi kar sakta.",
+   "on_screen": "Volatility normal hai",
+   "visual": "Generic market chart, no numbers",
+   "evidence_ids": []
+  },
+  {
+   "t_start": 15,
+   "t_end": 40,
+   "section": "insight",
+   "spoken": "SIP har mahine ek fixed amount invest karta hai. Jab NAV kam hota hai, wahi amount zyada units khareedta hai. Illustrative only: paanch hazaar rupaye kam NAV par zyada units laate hain. Isse average cost balance hoti hai, lekin profit ki koi guarantee nahi hoti.",
+   "on_screen": "Same paisa, zyada units",
+   "visual": "Animated unit counter, labelled Illustrative only",
+   "evidence_ids": [
+    "edu_sip_basics_02"
+   ]
+  },
+  {
+   "t_start": 40,
+   "t_end": 50,
+   "section": "takeaway",
+   "spoken": "To headlines nahi, apna goal aur time horizon dekhiye.",
+   "on_screen": "Pehle goal, phir noise",
+   "visual": "Checklist",
+   "evidence_ids": []
+  },
+  {
+   "t_start": 50,
+   "t_end": 60,
+   "section": "cta",
+   "spoken": "Comment mein SIP likhiye, hum free goal planner bhejenge. {WARNING}",
+   "on_screen": "Comment karein: SIP",
+   "visual": "Logo and ARN",
+   "evidence_ids": []
+  }
+ ],
+ "cta_text": "Comment SIP for the free goal planner",
+ "disclaimer_on_screen": true,
+ "disclaimer_voiced": true,
+ "disclaimer_text": "{WARNING}",
+ "distributor_tag": "{DISTRIBUTOR_TAG}",
+ "caption": "Market gira, to kya SIP rok dein? Rupee-cost averaging simple bhasha mein. {DISTRIBUTOR_TAG}. {WARNING}",
+ "hashtags": [
+  "#SIP",
+  "#MutualFunds",
+  "#InvestorEducation",
+  "#PersonalFinance",
+  "#India"
+ ],
+ "sources": [
+  {
+   "source_id": "edu_sip_basics_02",
+   "title": "SIP basics (internal explainer)",
+   "url": "knowledge/evergreen/sip_basics.md",
+   "as_of": "evergreen"
+  }
+ ]
+}

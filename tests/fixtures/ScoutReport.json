@@ -1,0 +1,20 @@
+{
+ "report_date": "dry-run",
+ "market_mood": "neutral",
+ "market_facts": [{"fact": "Latest AMFI NAV date in store", "source_id": "sql:nav_daily:latest"}],
+ "trending_keywords": [
+  {"keyword": "should i stop sip when market falls", "language": "en", "why": "Volatility headlines"},
+  {"keyword": "sip band kare ya nahi", "language": "hinglish", "why": "Same worry, Hinglish search"}
+ ],
+ "competitor_patterns": [{"format": "talking head with text overlay", "hook_archetype": "myth vs fact", "evidence_ids": []}],
+ "aum_growth_triggers": [{"trigger": "SIP pause anxiety during volatility", "investor_action": "continue_sip", "lead_magnet": "SIP goal planner"}],
+ "selected_topics": [
+  {"topic_id": "t1", "title": "Should you pause your SIP when markets fall?", "angle": "Rupee-cost averaging explained with illustrative round numbers",
+   "audience": ["retail"], "primary_keyword": "pause sip when market falls", "secondary_keywords": ["sip in volatile market", "rupee cost averaging"],
+   "evidence_ids": ["sql:nav_daily:latest"], "risk_flags": ["Do not imply recovery is certain"], "priority_score": 0.9},
+  {"topic_id": "t2", "title": "What is a step-up SIP?", "angle": "Matching SIPs to income growth", "audience": ["retail"],
+   "primary_keyword": "step up sip", "secondary_keywords": ["top up sip"], "evidence_ids": [], "risk_flags": [], "priority_score": 0.7},
+  {"topic_id": "t3", "title": "Why an emergency fund comes before equity", "angle": "Avoiding forced redemptions", "audience": ["retail"],
+   "primary_keyword": "emergency fund", "secondary_keywords": ["liquid fund emergency"], "evidence_ids": [], "risk_flags": [], "priority_score": 0.6}
+ ]
+}

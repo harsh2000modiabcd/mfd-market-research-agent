@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MFD Research & Content Agent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'Consolas', 'monospace'] },
+        colors: { ink: { 950: '#070a10', 900: '#0c111b', 850: '#111827', 800: '#161e2e', 700: '#1f2a3f', 600: '#2b3954' },
+                  accent: { DEFAULT: '#22d3a6', dim: '#14937a' } }
+      } }
+    };
+  </script>
+  <style>
+    body { background: radial-gradient(1200px 600px at 10% -10%, #0f2a2a 0%, transparent 60%), #070a10; }
+    .card { background: rgba(17, 24, 39, .78); border: 1px solid #1f2a3f; border-radius: 14px; }
+    .tab-btn[aria-selected="true"] { color: #e6fff8; background: #13332c; border-color: #22d3a6; }
+    .sub-btn[aria-selected="true"] { color: #070a10; background: #22d3a6; }
+    .prose-dark h1 { font-size: 1.5rem; font-weight: 700; margin: .4rem 0 .8rem; color: #f1f5f9; }
+    .prose-dark h2 { font-size: 1.15rem; font-weight: 650; margin: 1.3rem 0 .5rem; color: #e2e8f0; }
+    .prose-dark p, .prose-dark li { color: #cbd5e1; line-height: 1.7; margin: .4rem 0; }
+    .prose-dark ul { list-style: disc; padding-left: 1.3rem; }
+    .prose-dark ol { list-style: decimal; padding-left: 1.3rem; }
+    .prose-dark table { width: 100%; border-collapse: collapse; font-size: .86rem; margin: .8rem 0; }
+    .prose-dark th, .prose-dark td { border: 1px solid #2b3954; padding: .45rem .55rem; vertical-align: top; color: #cbd5e1; }
+    .prose-dark th { background: #161e2e; color: #e2e8f0; }
+    .prose-dark code { background: #1f2a3f; padding: .05rem .3rem; border-radius: 4px; font-size: .8em; }
+    .prose-dark blockquote { border-left: 3px solid #22d3a6; padding: .3rem .9rem; background: #0f1f1c; margin: .8rem 0; }
+    .prose-dark a { color: #5eead4; text-decoration: underline; }
+    .log-line { font-family: 'JetBrains Mono', Consolas, monospace; font-size: .78rem; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; } ::-webkit-scrollbar-thumb { background: #2b3954; border-radius: 8px; }
+    .pulse-dot { animation: pulse 1.4s infinite; } @keyframes pulse { 50% { opacity: .35; } }
+  </style>
+</head>
+<body class="h-full text-slate-200 font-sans antialiased">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+  <!-- Header -->
+  <header class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 rounded-xl bg-accent/15 border border-accent/40 grid place-items-center text-accent font-bold">₹</div>
+      <div>
+        <h1 class="text-xl font-semibold text-white tracking-tight">MFD Research & Content Agent</h1>
+        <p class="text-xs text-slate-400" id="identity-line">Loading…</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span id="mode-badge" class="px-2.5 py-1 rounded-full border border-ink-600 text-slate-300">…</span>
+      <span id="busy-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300">
+        <span class="pulse-dot">●</span> Job running</span>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="flex flex-wrap gap-2 mb-6" role="tablist">
+    <button class="tab-btn px-4 py-2 rounded-lg border border-ink-700 text-sm text-slate-400 hover:text-white" data-tab="control" aria-selected="true">⚡ Live Control Center</button>
+    <button class="tab-btn px-4 py-2 rounded-lg border border-ink-700 text-sm text-slate-400 hover:text-white" data-tab="radar" aria-selected="false">📡 Market & Competitor Radar</button>
+    <button class="tab-btn px-4 py-2 rounded-lg border border-ink-700 text-sm text-slate-400 hover:text-white" data-tab="studio" aria-selected="false">✍️ AI Content Studio</button>
+    <button class="tab-btn px-4 py-2 rounded-lg border border-ink-700 text-sm text-slate-400 hover:text-white" data-tab="kb" aria-selected="false">🧠 RAG Knowledge Base</button>
+  </nav>
+
+  <!-- ============ 1. CONTROL CENTER ============ -->
+  <section id="tab-control" class="tab-panel space-y-5">
+    <div id="demo-banner" class="hidden card p-4 border-amber-500/40 bg-amber-500/5 text-amber-200 text-sm"></div>
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="card p-6 lg:col-span-2">
+        <h2 class="text-lg font-semibold text-white">Run Live Market Scan</h2>
+        <p class="text-sm text-slate-400 mt-1">Fetches today's ET Markets, Mint, Moneycontrol, Business Standard and SEBI feeds plus the AMFI NAV file,
+          tags and indexes them, picks 3 topics, then writes a reel, carousel and blog and runs the SEBI/AMFI compliance checks.</p>
+        <div class="flex flex-wrap items-center gap-4 mt-5">
+          <button id="scan-btn" class="px-6 py-3 rounded-xl bg-accent text-ink-950 font-semibold hover:bg-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-accent/20">
+            ▶ Run Live Market Scan</button>
+          <label class="flex items-center gap-2 text-sm text-slate-300"><input id="opt-generate" type="checkbox" checked class="accent-emerald-400"> Also write today's content</label>
+          <label class="flex items-center gap-2 text-sm text-slate-300"><input id="opt-skip" type="checkbox" class="accent-emerald-400"> Reuse already-fetched news</label>
+        </div>
+        <p class="text-xs text-slate-500 mt-3" id="quota-hint"></p>
+      </div>
+      <div class="card p-6">
+        <h3 class="text-sm font-semibold text-slate-300 uppercase tracking-wide">Last updated</h3>
+        <dl class="mt-3 space-y-2 text-sm">
+          <div class="flex justify-between gap-3"><dt class="text-slate-400">News fetched</dt><dd id="last-ingest" class="text-white text-right">—</dd></div>
+          <div class="flex justify-between gap-3"><dt class="text-slate-400">Scout report</dt><dd id="last-scout" class="text-white text-right">—</dd></div>
+          <div class="flex justify-between gap-3"><dt class="text-slate-400">Model calls (24h)</dt><dd id="usage" class="text-white text-right">—</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="card p-0 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-ink-700">
+        <h3 class="text-sm font-semibold text-slate-200">Progress log <span id="job-kind" class="text-slate-500 font-normal"></span></h3>
+        <span id="job-status" class="text-xs text-slate-400">Idle</span>
+      </div>
+      <div id="log" class="h-80 overflow-y-auto px-5 py-3 space-y-0.5 bg-ink-950/60">
+        <p class="log-line text-slate-500">No job has run in this session yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. RADAR ============ -->
+  <section id="tab-radar" class="tab-panel hidden space-y-5">
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="card p-5 lg:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-semibold text-white">Today's top mutual-fund news <span id="news-count" class="text-slate-500 text-sm font-normal"></span></h2>
+          <select id="radar-hours" class="bg-ink-800 border border-ink-600 rounded-md text-xs px-2 py-1">
+            <option value="24">Last 24h</option><option value="72" selected>Last 72h</option><option value="168">Last 7 days</option></select>
+        </div>
+        <div id="news-list" class="space-y-3 max-h-[46rem] overflow-y-auto pr-1"></div>
+      </div>
+      <div class="space-y-5">
+        <div class="card p-5">
+          <h2 class="font-semibold text-white mb-3">Scout's picks for today</h2>
+          <div id="scout-topics" class="space-y-3 text-sm"></div>
+        </div>
+        <div class="card p-5">
+          <h2 class="font-semibold text-white mb-3">Trending keywords</h2>
+          <div id="kw-scout" class="flex flex-wrap gap-2 mb-3"></div>
+          <p class="text-xs text-slate-500 mb-2">Most frequent in tagged news</p>
+          <div id="kw-news" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="card p-5">
+          <h2 class="font-semibold text-white mb-3">Competitor content hooks</h2>
+          <div id="hooks" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CONTENT STUDIO ============ -->
+  <section id="tab-studio" class="tab-panel hidden space-y-5">
+    <div class="card p-5 flex flex-wrap items-end gap-4 justify-between">
+      <div>
+        <h2 class="font-semibold text-white">Ready-to-post content</h2>
+        <p class="text-sm text-slate-400" id="studio-topic">No content yet — run a market scan.</p>
+      </div>
+      <div class="flex flex-wrap items-end gap-3">
+        <label class="text-xs text-slate-400">Write about
+          <select id="topic-select" class="block mt-1 bg-ink-800 border border-ink-600 rounded-md text-sm px-2 py-1.5 max-w-xs"></select></label>
+        <button id="gen-btn" class="px-4 py-2 rounded-lg bg-ink-700 border border-accent/50 text-accent text-sm font-medium hover:bg-ink-600 disabled:opacity-40">Generate content</button>
+        <label class="text-xs text-slate-400">Reviewer name
+          <input id="reviewer" class="block mt-1 bg-ink-800 border border-ink-600 rounded-md text-sm px-2 py-1.5 w-40" placeholder="Your name"></label>
+      </div>
+    </div>
+    <div class="flex gap-2" role="tablist">
+      <button class="sub-btn px-4 py-2 rounded-lg bg-ink-800 text-sm" data-asset="reel" aria-selected="true">🎬 60s Reel Script</button>
+      <button class="sub-btn px-4 py-2 rounded-lg bg-ink-800 text-sm" data-asset="carousel" aria-selected="false">🖼️ Carousel</button>
+      <button class="sub-btn px-4 py-2 rounded-lg bg-ink-800 text-sm" data-asset="blog" aria-selected="false">📝 SEO Blog</button>
+    </div>
+    <div id="asset-view" class="card p-6"><p class="text-slate-400 text-sm">Nothing here yet.</p></div>
+  </section>
+
+  <!-- ============ 4. KNOWLEDGE BASE ============ -->
+  <section id="tab-kb" class="tab-panel hidden space-y-5">
+    <div id="kb-stats" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    <div class="grid lg:grid-cols-2 gap-5">
+      <div class="card p-5">
+        <h2 class="font-semibold text-white">Add to the knowledge base</h2>
+        <p class="text-sm text-slate-400 mt-1">Paste an article URL or text. It's tagged, chunked and indexed so the scout and writers can cite it.</p>
+        <input id="ingest-url" type="url" placeholder="https://… article URL" class="mt-4 w-full bg-ink-800 border border-ink-600 rounded-lg px-3 py-2 text-sm">
+        <p class="text-center text-xs text-slate-500 my-2">or</p>
+        <input id="ingest-title" placeholder="Title (for pasted text)" class="w-full bg-ink-800 border border-ink-600 rounded-lg px-3 py-2 text-sm mb-2">
+        <textarea id="ingest-text" rows="7" placeholder="Paste article / circular / your own explainer text…" class="w-full bg-ink-800 border border-ink-600 rounded-lg px-3 py-2 text-sm"></textarea>
+        <button id="ingest-btn" class="mt-3 px-4 py-2 rounded-lg bg-accent text-ink-950 text-sm font-semibold disabled:opacity-40">Ingest & index</button>
+        <p id="ingest-msg" class="text-xs mt-2 text-slate-400"></p>
+      </div>
+      <div class="space-y-5">
+        <div class="card p-5">
+          <h2 class="font-semibold text-white mb-3">.env configuration</h2>
+          <div id="env-status" class="space-y-2 text-sm"></div>
+          <p class="text-xs text-slate-500 mt-3">Edit <code class="text-slate-300">.env</code> in the project folder, then restart the app. Key values are never shown here.</p>
+        </div>
+        <div class="card p-5">
+          <h2 class="font-semibold text-white mb-3">Sources in the store</h2>
+          <div id="by-source" class="space-y-1.5 text-sm"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-10 text-xs text-slate-500 border-t border-ink-700 pt-4">
+    Content is for investor education by an AMFI-registered Mutual Fund Distributor. Automated checks are a first filter —
+    a human must review and approve every asset before publishing. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.
+  </footer>
+</div>
+<div id="toast" class="fixed bottom-6 right-6 hidden px-4 py-2.5 rounded-lg bg-ink-800 border border-ink-600 text-sm shadow-xl"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
